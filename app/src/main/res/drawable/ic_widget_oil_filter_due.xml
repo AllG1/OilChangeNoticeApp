@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Background circle container -->
+    <path
+        android:fillColor="#FFEBEE"
+        android:pathData="M54,12 a42,42 0 1,0 0,84 a42,42 0 1,0 0,-84" />
+
+    <!-- Oil water drop in the center -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M54,34 C54,34 66,48 66,57 C66,63.6 60.6,69 54,69 C47.4,69 42,63.6 42,57 C42,48 54,34 54,34 Z" />
+
+    <!-- Water drop highlight -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M47,52 C46.5,54.5 46.5,57.5 48.5,60"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.5" />
+
+    <!-- Red Cancel Mark (Round Circle + Diagonal Crossing Line, bigger than water drop) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24 a30,30 0 1,0 0,60 a30,30 0 1,0 0,-60"
+        android:strokeColor="#D32F2F"
+        android:strokeWidth="6" />
+
+    <!-- Diagonal crossing slash line -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M33,33 L75,75"
+        android:strokeColor="#D32F2F"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+</vector>

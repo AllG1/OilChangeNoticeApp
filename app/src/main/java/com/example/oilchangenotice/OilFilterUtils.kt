@@ -85,11 +85,12 @@ object OilFilterUtils {
     }
 
     /**
-     * Saves the base oil filter date to SharedPreferences.
+     * Saves the base oil filter date to SharedPreferences and updates widget.
      */
     fun saveBaseDate(context: Context, date: LocalDate) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs.edit { putString(KEY_BASE_DATE, date.toString()) }
+        OilFilterWidgetProvider.sendUpdateBroadcast(context)
     }
 
     /**

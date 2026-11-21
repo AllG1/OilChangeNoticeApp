@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Background circle container -->
+    <path
+        android:fillColor="#ECEFF1"
+        android:pathData="M54,12 a42,42 0 1,0 0,84 a42,42 0 1,0 0,-84" />
+
+    <!-- Silver Strainer Mesh Basket -->
+    <path
+        android:pathData="M 28,44 C 28,68 40,78 54,78 C 68,78 80,68 80,44 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="54"
+                android:startY="44"
+                android:endX="54"
+                android:endY="78"
+                android:type="linear">
+                <item android:color="#CFD8DC" android:offset="0.0" />
+                <item android:color="#90A4AE" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Mesh lines on Strainer Basket -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 34,52 C 34,64 42,72 54,72 C 66,72 74,64 74,52"
+        android:strokeColor="#78909C"
+        android:strokeWidth="1" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 40,60 C 40,68 46,74 54,74 C 62,74 68,68 68,60"
+        android:strokeColor="#78909C"
+        android:strokeWidth="1" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 44,44 L 44,74"
+        android:strokeColor="#78909C"
+        android:strokeWidth="1" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 54,44 L 54,77"
+        android:strokeColor="#78909C"
+        android:strokeWidth="1" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 64,44 L 64,74"
+        android:strokeColor="#78909C"
+        android:strokeWidth="1" />
+
+    <!-- Strainer Metallic Handle extending to bottom right -->
+    <path
+        android:fillColor="#607D8B"
+        android:pathData="M 76,43 L 94,54 C 96,55 96,58 94,59 L 91,61 C 89,62 87,61 86,59 L 70,47 Z"
+        android:strokeColor="#455A64"
+        android:strokeWidth="1" />
+
+    <!-- Strainer Metallic Top Rim -->
+    <path
+        android:fillColor="#B0BEC5"
+        android:pathData="M 24,44 C 24,39 37,36 54,36 C 71,36 84,39 84,44 C 84,49 71,52 54,52 C 37,52 24,49 24,44 Z"
+        android:strokeColor="#546E7A"
+        android:strokeWidth="2" />
+
+    <!-- Inner Rim Opening -->
+    <path
+        android:fillColor="#78909C"
+        android:pathData="M 28,44 C 28,41 40,39 54,39 C 68,39 80,41 80,44 C 80,47 68,49 54,49 C 40,49 28,47 28,44 Z" />
+</vector>

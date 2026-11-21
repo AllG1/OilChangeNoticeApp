@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">OilChangeNotice</string>
+    <string name="widget_name">Oil Filter Notice Widget</string>
+    <string name="widget_description">Check if today is oil filter day</string>
 </resources>
