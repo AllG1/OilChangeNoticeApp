@@ -69,7 +69,7 @@ import java.time.ZoneOffset
 fun OilFilterScreen(
     context: Context = LocalContext.current,
 ) {
-    // Variable for saved oil change base date (loaded from preferences or default 18/11/2026)
+    // Variable for saved oil filter base date (loaded from preferences or default 18/11/2026)
     var baseDate by remember { mutableStateOf(OilFilterUtils.loadBaseDate(context)) }
 
     // Today's date when opening the app
@@ -78,9 +78,9 @@ fun OilFilterScreen(
     // Date currently selected for testing / checking (defaults to today)
     var selectedTestDate by remember { mutableStateOf(today) }
 
-    // Calculate if today is oil change day
-    val isTodayOilChangeDay = remember(baseDate, today) {
-        OilFilterUtils.isOilChangeDay(today, baseDate)
+    // Calculate if today is oil filter day
+    val isTodayOilFilterDay = remember(baseDate, today) {
+        OilFilterUtils.isOilFilterDay(today, baseDate)
     }
 
     // Days elapsed between base date and today
@@ -105,7 +105,7 @@ fun OilFilterScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "Oil Change Notice",
+                                text = "Oil Filter Notice",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 20.sp
                             )
@@ -170,9 +170,9 @@ fun OilFilterScreen(
                 }
             }
 
-            // PRIMARY HERO STATUS CARD: Is today Oil Change Day or Filter Day?
+            // PRIMARY HERO STATUS CARD: Is today Oil Filter Day or not?
             StatusHeroCard(
-                isOilChangeDay = isTodayOilChangeDay,
+                isOilFilterDay = isTodayOilFilterDay,
                 today = today,
                 baseDate = baseDate
             )
@@ -181,7 +181,7 @@ fun OilFilterScreen(
             AlgorithmDetailsCard(
                 baseDate = baseDate,
                 daysBetween = daysFromBaseToToday,
-                isTodayOilChangeDay = isTodayOilChangeDay,
+                isTodayOilFilterDay = isTodayOilFilterDay,
                 onResetToToday = {
                     baseDate = today
                     OilFilterUtils.saveBaseDate(context, today)
@@ -209,7 +209,7 @@ fun OilFilterScreen(
             )
         }
 
-        // Date Picker Dialog to set custom Base Oil Change Date
+        // Date Picker Dialog to set custom Base Oil Filter Date
         if (showDatePickerDialog) {
             val initialMillis = baseDate.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
             val datePickerState = rememberDatePickerState(
@@ -247,30 +247,30 @@ fun OilFilterScreen(
 }
 
 /**
- * Hero Card displaying today's oil change status clearly upon app open.
+ * Hero Card displaying today's oil filter status clearly upon app open.
  */
 @Composable
 fun StatusHeroCard(
-    isOilChangeDay: Boolean,
+    isOilFilterDay: Boolean,
     today: LocalDate,
     baseDate: LocalDate
 ) {
-    val containerColor = if (isOilChangeDay) {
+    val containerColor = if (isOilFilterDay) {
         Color(0xFFE8F5E9) // Light Green
     } else {
         Color(0xFFFFF3E0) // Light Warm Orange/Yellow
     }
 
-    val contentColor = if (isOilChangeDay) {
+    val contentColor = if (isOilFilterDay) {
         Color(0xFF1B5E20) // Dark Green
     } else {
         Color(0xFFE65100) // Dark Orange
     }
 
-    val iconVector = if (isOilChangeDay) Icons.Default.CheckCircle else Icons.Default.Info
+    val iconVector = if (isOilFilterDay) Icons.Default.CheckCircle else Icons.Default.Info
 
-    val nextOilChangeDate = remember(today, baseDate) {
-        OilFilterUtils.getNextOilChangeDate(today, baseDate)
+    val nextOilFilterDate = remember(today, baseDate) {
+        OilFilterUtils.getNextOilFilterDate(today, baseDate)
     }
 
     Card(
@@ -303,7 +303,7 @@ fun StatusHeroCard(
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = if (isOilChangeDay) "YES! TODAY IS OIL CHANGE DAY" else "TODAY IS FILTER DAY",
+                text = if (isOilFilterDay) "YES! TODAY IS OIL FILTER DAY" else "NO, TODAY IS NOT OIL FILTER DAY",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = contentColor,
@@ -313,10 +313,10 @@ fun StatusHeroCard(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = if (isOilChangeDay) {
-                    "Your oil change schedule is active today (every 2 days interval). Please change your oil today."
+                text = if (isOilFilterDay) {
+                    "Your oil filter schedule is active today (every 2 days interval). Please check or change your oil filter."
                 } else {
-                    "Today is a filter day (no oil change needed today). Next Oil Change Day will be on ${OilFilterUtils.formatDateShort(nextOilChangeDate)} (${OilFilterUtils.formatDateDisplay(nextOilChangeDate)})."
+                    "Next Oil Filter Day will be on ${OilFilterUtils.formatDateShort(nextOilFilterDate)} (${OilFilterUtils.formatDateDisplay(nextOilFilterDate)})."
                 },
                 fontSize = 14.sp,
                 color = contentColor.copy(alpha = 0.9f),
@@ -330,7 +330,7 @@ fun StatusHeroCard(
                 shape = RoundedCornerShape(20.dp)
             ) {
                 Text(
-                    text = if (isOilChangeDay) "STATUS: OIL CHANGE DUE TODAY 🛢️" else "STATUS: FILTER DAY ⏳",
+                    text = if (isOilFilterDay) "STATUS: OIL FILTER DUE TODAY 🛢️" else "STATUS: NEXT IN 1 DAY ⏳",
                     color = Color.White,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
@@ -348,7 +348,7 @@ fun StatusHeroCard(
 fun AlgorithmDetailsCard(
     baseDate: LocalDate,
     daysBetween: Long,
-    isTodayOilChangeDay: Boolean,
+    isTodayOilFilterDay: Boolean,
     onResetToToday: () -> Unit,
     onResetToDefault: () -> Unit,
     onOpenDatePicker: () -> Unit
@@ -373,7 +373,7 @@ fun AlgorithmDetailsCard(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "Saved Base Oil Change Date Variable",
+                    text = "Saved Base Oil Filter Date Variable",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -441,7 +441,7 @@ fun AlgorithmDetailsCard(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Today Calculation: $calculationStepText -> ${if (isTodayOilChangeDay) "0 (Oil Change Day!)" else "1 (Filter Day)"}",
+                        text = "Today Calculation: $calculationStepText -> ${if (isTodayOilFilterDay) "0 (Match!)" else "1 (Not Match)"}",
                         fontSize = 12.sp,
                         fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -491,8 +491,8 @@ fun DateTesterCard(
     onDateChanged: (LocalDate) -> Unit,
     onResetToToday: () -> Unit
 ) {
-    val isTestDateOilChangeDay = remember(selectedDate, baseDate) {
-        OilFilterUtils.isOilChangeDay(selectedDate, baseDate)
+    val isTestDateOilFilterDay = remember(selectedDate, baseDate) {
+        OilFilterUtils.isOilFilterDay(selectedDate, baseDate)
     }
 
     Card(
@@ -568,7 +568,7 @@ fun DateTesterCard(
             }
 
             Surface(
-                color = if (isTestDateOilChangeDay) Color(0xFFE8F5E9) else Color(0xFFFFF3E0),
+                color = if (isTestDateOilFilterDay) Color(0xFFE8F5E9) else Color(0xFFFFF3E0),
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -580,21 +580,21 @@ fun DateTesterCard(
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Icon(
-                        imageVector = if (isTestDateOilChangeDay) Icons.Default.CheckCircle else Icons.Default.Info,
+                        imageVector = if (isTestDateOilFilterDay) Icons.Default.CheckCircle else Icons.Default.Info,
                         contentDescription = null,
-                        tint = if (isTestDateOilChangeDay) Color(0xFF1B5E20) else Color(0xFFE65100),
+                        tint = if (isTestDateOilFilterDay) Color(0xFF1B5E20) else Color(0xFFE65100),
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = if (isTestDateOilChangeDay) {
-                            "${OilFilterUtils.formatDateShort(selectedDate)} IS an Oil Change Day!"
+                        text = if (isTestDateOilFilterDay) {
+                            "${OilFilterUtils.formatDateShort(selectedDate)} IS an Oil Filter Day!"
                         } else {
-                            "${OilFilterUtils.formatDateShort(selectedDate)} is a Filter Day (No Oil Change)."
+                            "${OilFilterUtils.formatDateShort(selectedDate)} is NOT an Oil Filter Day."
                         },
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (isTestDateOilChangeDay) Color(0xFF1B5E20) else Color(0xFFE65100)
+                        color = if (isTestDateOilFilterDay) Color(0xFF1B5E20) else Color(0xFFE65100)
                     )
                 }
             }
@@ -607,7 +607,7 @@ fun DateTesterCard(
 fun OilFilterScreenPreview() {
     OilChangeNoticeTheme {
         StatusHeroCard(
-            isOilChangeDay = true,
+            isOilFilterDay = true,
             today = LocalDate.of(2026, 11, 18),
             baseDate = LocalDate.of(2026, 11, 18)
         )
@@ -619,7 +619,7 @@ fun OilFilterScreenPreview() {
 fun OilFilterScreenNotDayPreview() {
     OilChangeNoticeTheme {
         StatusHeroCard(
-            isOilChangeDay = false,
+            isOilFilterDay = false,
             today = LocalDate.of(2026, 11, 19),
             baseDate = LocalDate.of(2026, 11, 18)
         )
