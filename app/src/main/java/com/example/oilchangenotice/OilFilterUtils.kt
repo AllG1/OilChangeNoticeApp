@@ -8,12 +8,23 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 
 /**
- * Utility functions, persistence, and data structure for Oil Filter Day calculation.
+ * Schedule type distinguishing Oil Change Day from Oil Filter Day.
+ *
+ * - OIL_CHANGE_DAY: (targetDate - baseDate) % 2 == 0 (Oil change day)
+ * - OIL_FILTER_DAY: (targetDate - baseDate) % 2 != 0 (Filter oil only, not oil change day)
+ */
+enum class DayScheduleType {
+    OIL_CHANGE_DAY,
+    OIL_FILTER_DAY
+}
+
+/**
+ * Utility functions, persistence, and data structure for Oil Change & Filter Day calculation.
  */
 object OilFilterUtils {
 
     /**
-     * Default base reference date as specified: 18/11/2026.
+     * Default base reference date: 18/11/2026.
      */
     val DEFAULT_BASE_DATE: LocalDate = LocalDate.of(2026, 11, 18)
 
@@ -24,15 +35,40 @@ object OilFilterUtils {
     private val SHORT_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
     /**
-     * Checks if the given target date is an oil filter day relative to the base date.
-     * Algorithm: (targetDate - baseDate in days) % 2 == 0
+     * Checks if targetDate is an Oil Change Day.
+     * Logic: (targetDate - baseDate in days) % 2 == 0
      */
-    fun isOilFilterDay(
+    fun isOilChangeDay(
         targetDate: LocalDate = LocalDate.now(),
         baseDate: LocalDate = DEFAULT_BASE_DATE
     ): Boolean {
         val daysBetween = ChronoUnit.DAYS.between(baseDate, targetDate)
         return (abs(daysBetween) % 2L) == 0L
+    }
+
+    /**
+     * Checks if targetDate is an Oil Filter Day (not oil change day, filter oil only).
+     * Logic: (targetDate - baseDate in days) % 2 != 0
+     */
+    fun isOilFilterDay(
+        targetDate: LocalDate = LocalDate.now(),
+        baseDate: LocalDate = DEFAULT_BASE_DATE
+    ): Boolean {
+        return !isOilChangeDay(targetDate, baseDate)
+    }
+
+    /**
+     * Determines whether the given date is an Oil Change Day or an Oil Filter Day.
+     */
+    fun getDayScheduleType(
+        targetDate: LocalDate = LocalDate.now(),
+        baseDate: LocalDate = DEFAULT_BASE_DATE
+    ): DayScheduleType {
+        return if (isOilChangeDay(targetDate, baseDate)) {
+            DayScheduleType.OIL_CHANGE_DAY
+        } else {
+            DayScheduleType.OIL_FILTER_DAY
+        }
     }
 
     /**
@@ -46,7 +82,21 @@ object OilFilterUtils {
     }
 
     /**
-     * Gets the next upcoming oil filter date starting from targetDate.
+     * Gets the next upcoming Oil Change Date starting from targetDate.
+     */
+    fun getNextOilChangeDate(
+        targetDate: LocalDate = LocalDate.now(),
+        baseDate: LocalDate = DEFAULT_BASE_DATE
+    ): LocalDate {
+        return if (isOilChangeDay(targetDate, baseDate)) {
+            targetDate
+        } else {
+            targetDate.plusDays(1)
+        }
+    }
+
+    /**
+     * Gets the next upcoming Oil Filter Date starting from targetDate.
      */
     fun getNextOilFilterDate(
         targetDate: LocalDate = LocalDate.now(),
@@ -85,7 +135,7 @@ object OilFilterUtils {
     }
 
     /**
-     * Saves the base oil filter date to SharedPreferences.
+     * Saves the base oil date to SharedPreferences.
      */
     fun saveBaseDate(context: Context, date: LocalDate) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -93,7 +143,7 @@ object OilFilterUtils {
     }
 
     /**
-     * Loads the base oil filter date from SharedPreferences, defaulting to DEFAULT_BASE_DATE (18/11/2026).
+     * Loads the base oil date from SharedPreferences, defaulting to DEFAULT_BASE_DATE (18/11/2026).
      */
     fun loadBaseDate(context: Context): LocalDate {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
